@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chain Readiness Lab (illustrative)</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#17262b;--mut:#5d6d72;--line:#dcd8cc;--ac:#1d6b5a;--acs:#dff0ea;--amb:#a86100;--ambs:#fbefd5;--red:#c0392b;--reds:#fbe3df;--blu:#2a56c6}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1b1e;--card:#162a2e;--ink:#e8f0ee;--mut:#9fb4b0;--line:#2a4146;--ac:#4cc3a3;--acs:#12392f;--amb:#f0b250;--ambs:#3d2f10;--red:#ff8a7a;--reds:#43201c;--blu:#8ea8ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.w{max-width:1120px;margin:0 auto;padding:16px}h1{font-size:21px;margin:0}h1 small{display:block;font-size:13px;font-weight:500;color:var(--mut)}h3{margin:0 0 8px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}button,select,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px}button{cursor:pointer}
+button[aria-selected=true],.btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:820px){.g2{grid-template-columns:1fr}}
+.row{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;margin-bottom:6px;align-items:center}.row[aria-pressed=true]{border-color:var(--ac);background:var(--acs)}
+.c{padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}.r{background:var(--reds);color:var(--red)}.a{background:var(--ambs);color:var(--amb)}.g{background:var(--acs);color:var(--ac)}.n{background:var(--line);color:var(--mut)}
+.mut{color:var(--mut);font-size:13px}.tr p{margin:0 0 6px;font-size:14px}.tr b{display:inline-block;min-width:92px}.box{border-left:4px solid var(--ac);background:var(--acs);padding:10px 12px;border-radius:8px;margin-top:8px}.box.bad{border-color:var(--red);background:var(--reds)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mut);font-weight:500;padding:4px 6px;border-bottom:1px solid var(--line)}td{padding:6px;border-bottom:1px solid var(--line)}.tw{overflow-x:auto}
+textarea{width:100%;min-height:54px}label{font-size:13px;color:var(--mut);display:block;margin:8px 0 2px}.hide{display:none}footer{color:var(--mut);font-size:12.5px;margin:14px 0}
+</style></head><body><div class="w">
+<h1>Chain Readiness Lab<small>A working session for Product: test the rules, rate the gaps, decide the gates. Illustrative, not Kenko's system.</small></h1>
+<div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true">1 Policy playground</button><button role="tab" id="t2" aria-selected="false">2 Anchor, template, clone</button><button role="tab" id="t3" aria-selected="false">3 Chain scenarios</button><button role="tab" id="t4" aria-selected="false">4 Decision</button></div>
+
+<section id="s1"><div class="g2"><div class="card"><h3>Who is acting, and on what?</h3><select id="persona" aria-label="Role"><option value="hq">Franchisor HQ</option><option value="owner">Studio owner (Houston Heights)</option><option value="desk">Front desk</option></select>
+<div id="stl" style="margin-top:10px"></div><div id="hqm"></div><label for="val">Try to set a value</label><input id="val" type="number" style="width:100%"><button class="btn" id="go" style="margin-top:8px">Apply</button></div>
+<div class="card"><h3>What the resolver did</h3><div class="tr" id="trace"><p class="mut">Pick a role and a setting, then Apply. Try the front desk, an enforced setting, and a price outside the guardrails.</p></div><h3 style="margin-top:12px">Audit log</h3><div id="audit" class="mut">Nothing yet.</div></div></div>
+<div class="card" style="margin-top:12px"><h3>Policy in plain English</h3><textarea id="nl" aria-label="Policy in plain English">Never discount below $28 a drop-in, and intro offers max 20%</textarea><button class="btn" id="dr" style="margin-top:8px">Draft policy</button><div id="drout"></div></div></section>
+
+<section id="s2" class="hide"><div class="g2"><div class="card"><h3>Anchor studio snapshot</h3><div id="snap"></div><button class="btn" id="lock" style="margin-top:8px">Lock template v1</button> <button id="cl">Clone next batch of 3</button><p class="mut" id="cmsg"></p></div>
+<div class="card"><h3>Preview a policy change before it ships</h3><label for="ck">Setting</label><select id="ck"><option value="0">Drop-in class price</option><option value="1">Late-cancel window</option></select><label for="cv">New value</label><input id="cv" type="number" value="34" style="width:100%"><button class="btn" id="pv" style="margin-top:8px">Preview blast radius</button><div id="pvout"></div><p class="mut">Uses the modes you set on screen 1.</p></div></div>
+<div class="card tw" style="margin-top:12px"><h3>Locations</h3><div id="loc"></div></div></section>
+
+<section id="s3" class="hide"><div class="card"><h3>Rate each scenario live with Product</h3><p class="mut">Click a status to cycle Unknown, Ready, Partial, Gap. Nothing is pre-filled. This is their call.</p><div id="sc"></div></div></section>
+
+<section id="s4" class="hide"><div class="g2" id="opts"></div><div class="g2" style="margin-top:12px"><div class="card"><h3>What Onboarding owns in either option</h3><ul class="mut"><li>Per-location go-live gate: data reconciled, payments tested, champion named, training at 80% per role</li><li>Waves of 3 to 8, planned backward from legacy contract end dates</li><li>Location-spread and drift reporting for the franchisor</li></ul></div>
+<div class="card"><h3>Three asks of Product</h3><ol class="mut"><li>One design-partner chain (3 to 8 locations)</li><li>A 2-day architecture review to confirm assumptions</li><li>A week-6 go or no-go</li></ol><button class="btn" id="cp">Copy summary</button> <span class="mut" id="cpm"></span></div></div></section>
+<footer>Illustrative simulation with synthetic data, built from public information. Roles, settings, locations and guardrails are assumptions to validate in an architecture review. Not affiliated with Kenko AI.</footer></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),MC={ENFORCED:'r',OVERRIDABLE:'a',LOCAL_ONLY:'g'};
+const ST=[{k:'drop_in_price',l:'Drop-in class price ($)',m:'OVERRIDABLE',v:32,min:25,max:40},{k:'late_cancel_hours',l:'Late-cancel window (hours)',m:'ENFORCED',v:12,min:6,max:48},{k:'ai_quiet_start',l:'AI texts: quiet hours start (24h, local)',m:'ENFORCED',v:21,min:20,max:23},{k:'intro_discount',l:'Intro-offer discount (%)',m:'OVERRIDABLE',v:15,min:0,max:20},{k:'open_hour',l:'Studio opening hour',m:'LOCAL_ONLY',v:6,min:4,max:10}];
+const LOC=[['Austin Domain (anchor)',32,15,0,0],['Austin South Congress',32,15,0,0],['Dallas Uptown',36,15,1,0],['Houston Heights',32,20,0,1],['Denver RiNo',38,10,1,1],['Phoenix Arcadia',32,15,0,0],['Nashville 12 South',27,15,1,0],['Scottsdale Old Town',32,25,0,1]].map((a,i)=>({n:a[0],price:a[1],disc:a[2],po:a[3],dov:a[4],st:i?'pending':'anchor'}));
+const SC=[['A franchisee wants a drop-in price below HQ’s minimum','Policy guardrails with enforced and overridable modes',2],['A member books at a sister studio on one login','Global member identity and cross-location booking',2],['An AI text is scheduled after local quiet hours','Time-zone-aware consent and quiet-hours enforcement',2],['Two locations import the same member','Duplicate-member merge with confidence scores',2],['HQ edits a policy and it goes wrong','Impact preview, audit trail, staged rollout and rollback',2],['A regional manager tries to export member data','Scoped roles with deny-wins permissions',2],['Month-end settlement between sister franchisees','Visit ledger and statements (calculate first, move money later)',3],['One brand, several payment processors','Processor consolidation and per-location payouts',3]];
+const SN=['Unknown','Ready','Partial','Gap'],SCL=['n','g','a','r'],stat=SC.map(()=>0);let sel=0,tpl=false,logs=[];
+function show(n){[1,2,3,4].forEach(i=>{$('s'+i).classList.toggle('hide',i!==n);$('t'+i).setAttribute('aria-selected',i===n)});[0,r1,r2,r3,r4][n]()}
+[1,2,3,4].forEach(i=>$('t'+i).onclick=()=>show(i));
+function r1(){$('stl').innerHTML=ST.map((s,i)=>`<button class="row" data-i="${i}" aria-pressed="${i===sel}"><span>${s.l}</span><span><b>${s.v}</b> <span class="c ${MC[s.m]}">${s.m}</span></span></button>`).join('');
+document.querySelectorAll('#stl .row').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;$('val').value=ST[sel].v;r1()});
+$('hqm').innerHTML=$('persona').value==='hq'?`<label for="mode">HQ can change the policy mode</label><select id="mode">${Object.keys(MC).map(m=>`<option ${m===ST[sel].m?'selected':''}>${m}</option>`).join('')}</select>`:'';
+if($('mode'))$('mode').onchange=e=>{ST[sel].m=e.target.value;lg(`HQ set ${ST[sel].k} to ${ST[sel].m}`);r1()};if(!$('val').value)$('val').value=ST[sel].v}
+function lg(t){logs.unshift(t);logs=logs.slice(0,6);$('audit').innerHTML=logs.map(esc).join('<br>')}
+function fin(ok,t,res){$('trace').innerHTML=t.map(x=>`<p><b>${x[0]}</b>${esc(x[1])}</p>`).join('')+`<div class="box ${ok?'':'bad'}"><b>${esc(res)}</b></div>`;lg((ok?'OK: ':'BLOCKED: ')+res)}
+$('persona').onchange=r1;
+$('go').onclick=()=>{const s=ST[sel],v=+$('val').value,p=$('persona').value,t=[];
+if(p==='desk'){t.push(['Permission','Front-desk role carries DENY_EDIT_CONFIG. Deny wins over any grant.']);return fin(0,t,'Blocked: no permission to edit settings')}
+t.push(['Permission','Role may edit settings within its scope.']);
+if(p==='hq'){if(s.m==='LOCAL_ONLY'){t.push(['Policy','LOCAL_ONLY: HQ can audit this value but not push a default.']);return fin(0,t,'Not pushed: local-only setting')}
+t.push(['Policy',s.m+' at org level.']);if(v<s.min||v>s.max){t.push(['Guardrails',`Allowed range is ${s.min} to ${s.max}.`]);return fin(0,t,'Rejected: outside guardrails')}
+s.v=v;t.push(['Result','Org default updated; resolver cache invalidated.']);r1();return fin(1,t,`Org default for ${s.k} is now ${v}`)}
+if(s.m==='ENFORCED'){t.push(['Policy','ENFORCED: value cascades from HQ and cannot be changed at the studio.']);return fin(0,t,'Locked by Corporate')}
+if(s.m==='OVERRIDABLE'){t.push(['Policy','OVERRIDABLE: studio may override inside HQ guardrails.']);if(v<s.min||v>s.max){t.push(['Guardrails',`Allowed range is ${s.min} to ${s.max}.`]);return fin(0,t,'Rejected: outside HQ guardrails')}
+t.push(['Result','Override saved for this studio only.']);return fin(1,t,`Override saved: ${v}`)}
+t.push(['Policy','LOCAL_ONLY: studio manages this independently.']);fin(1,t,`Saved locally: ${v}`)};
+$('dr').onclick=()=>{const t=$('nl').value.toLowerCase(),o=[];let m;
+if((m=t.match(/\$(\d+)/))&&/(below|under|less|minimum|min)/.test(t)){const n=+m[1],v=LOC.filter(l=>l.price<n);o.push(`<b>drop_in_price</b>: OVERRIDABLE, minimum $${n}. Blast radius: ${v.length?v.map(l=>l.n+' ($'+l.price+')').join(', '):'none'}.`)}
+if((m=t.match(/(\d+)\s*%/))&&/(max|more than|over|above|at most|up to)/.test(t)){const n=+m[1],v=LOC.filter(l=>l.disc>n);o.push(`<b>intro_discount</b>: OVERRIDABLE, maximum ${n}%. Blast radius: ${v.length?v.map(l=>l.n+' ('+l.disc+'%)').join(', '):'none'}.`)}
+$('drout').innerHTML=o.length?`<div class="box">${o.map(x=>'<p>'+x+'</p>').join('')}<p class="mut">Draft note to franchisees written. A human approves before anything changes, and the change is staged to the anchor first.</p></div>`:'<div class="box bad">I could not read a price floor or a discount cap. Try “never discount below $28”.</div>'};
+const SNAP=['4 membership types','12 class formats','5 automations','3 staff roles','Branded app settings'];
+function r2(){$('snap').innerHTML=SNAP.map(x=>`<p style="margin:0 0 4px">${tpl?'✓':'•'} ${x}</p>`).join('');
+$('loc').innerHTML='<table><tr><th>Location</th><th>State</th><th>Drop-in</th><th>Intro %</th><th>Drift</th></tr>'+LOC.map(l=>`<tr><td>${l.n}</td><td><span class="c ${l.st==='pending'?'n':'g'}">${l.st}</span></td><td>$${l.price}${l.po?' *':''}</td><td>${l.disc}%${l.dov?' *':''}</td><td>${l.po+l.dov}</td></tr>`).join('')+'</table><p class="mut">* local override. Drift counts overrides per location.</p>'}
+$('lock').onclick=()=>{tpl=true;$('cmsg').textContent='Template v1 locked from the anchor studio.';r2()};
+$('cl').onclick=()=>{if(!tpl){$('cmsg').textContent='Lock the template first. Clones come only from a locked template.';return}const p=LOC.filter(l=>l.st==='pending').slice(0,3);if(!p.length){$('cmsg').textContent='All locations cloned.';return}p.forEach(l=>l.st='cloned');$('cmsg').textContent=`Cloned ${p.length} locations. In practice the next batch opens only when this one is live and 80% activated.`;r2()};
+$('pv').onclick=()=>{const i=+$('ck').value,s=ST[i],v=+$('cv').value,n=LOC.filter(l=>l.st!=='pending'),o=i===0?n.filter(l=>l.po).length:0;let h;
+if(v<s.min||v>s.max)h=`Blocked: ${v} is outside the guardrails (${s.min} to ${s.max}).`;
+else if(s.m==='LOCAL_ONLY')h='HQ cannot push a local-only setting.';
+else if(s.m==='ENFORCED')h=`Applies to all ${n.length} live or cloned locations. Stage it to the anchor first, then one wave.`;
+else h=`Applies to ${n.length-o} locations. ${o} keep their local override (${o?n.filter(l=>l.po).map(l=>l.n).join(', '):'none'}).`;
+$('pvout').innerHTML=`<div class="box ${h.startsWith('Blocked')||h.startsWith('HQ')?'bad':''}"><p><b>${s.k}</b> is ${s.m}</p><p>${esc(h)}</p><p class="mut">Audit entry and one-click rollback are created with the change.</p></div>`};
+function r3(){$('sc').innerHTML='<table><tr><th>Scenario</th><th>Capability needed</th><th>Gates</th><th>Status</th></tr>'+SC.map((s,i)=>`<tr><td>${s[0]}</td><td class="mut">${s[1]}</td><td>Tier ${s[2]}</td><td><button data-i="${i}"><span class="c ${SCL[stat[i]]}">${SN[stat[i]]}</span></button></td></tr>`).join('')+'</table>';
+document.querySelectorAll('#sc button').forEach(b=>b.onclick=()=>{stat[+b.dataset.i]=(stat[+b.dataset.i]+1)%4;r3()})}
+function gate(t){const x=SC.map((s,i)=>[s,stat[i]]).filter(a=>a[0][2]<=t),u=x.filter(a=>a[1]===0).length,g=x.filter(a=>a[1]===3).length,p=x.filter(a=>a[1]===2).length;
+return u||g?['r',`Blocked: ${u} unrated, ${g} gap${g===1?'':'s'}`]:p?['a',`Opens with a dated plan for ${p} partial`]:['g','Ready to open']}
+function r4(){const a=gate(2),b=gate(3);$('opts').innerHTML=`<div class="card"><h3>Option A: Tier 2 MVP</h3><p class="mut">Owner-operated chains of 5 to 19 locations: shared member identity, cross-location booking, template clones, scoped roles, central reporting. No money movement.</p><span class="c ${a[0]}">${a[1]}</span><p class="mut">Needs scenarios 1 to 6.</p></div><div class="card"><h3>Option B: Franchise GA</h3><p class="mut">Adds zones, royalty ledger, settlement statements and processor consolidation for 20+ locations. Start by calculating settlements, not moving money.</p><span class="c ${b[0]}">${b[1]}</span><p class="mut">Needs scenarios 1 to 8.</p></div>`}
+$('cp').onclick=async()=>{const a=gate(2),b=gate(3),t=`Chain Readiness Lab summary\nOption A (Tier 2 MVP): ${a[1]}\nOption B (Franchise GA): ${b[1]}\n`+SC.map((s,i)=>`- ${s[0]}: ${SN[stat[i]]}`).join('\n');try{await navigator.clipboard.writeText(t);$('cpm').textContent='Copied.'}catch(e){$('cpm').textContent='Copy blocked by the browser.'}};
+$('val').value=ST[0].v;r1();
+</script></body></html>
